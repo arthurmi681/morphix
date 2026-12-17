@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MORPHIX</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c0c0c;color:#fff;font:15px system-ui,sans-serif}header{display:flex;gap:32px;align-items:center;padding:14px 30px;border-bottom:1px solid #222}
+header b{letter-spacing:7px;font-size:20px;margin-right:auto}main{display:grid;grid-template-columns:1.3fr 1fr;min-height:calc(100vh - 66px)}.art{background:url(/bg.jpg) center/cover}
+form{align-self:center;width:min(400px,90%);margin:30px auto}h1{font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1;margin:0 0 10px}p{color:#888}
+input,button{width:100%;padding:14px;border-radius:7px;border:1px solid #333;background:#151515;color:#fff;font:inherit;margin-top:12px}button{cursor:pointer}
+.go{background:#ccf873;color:#000;font-weight:700;border:0}.g{background:none;border-color:#ddd}.w{display:flex;gap:8px}.w button{width:auto}header button{width:auto;margin:0;background:none}
+.c{text-align:center}@media(max-width:800px){main{display:block}.art,header span{display:none}}</style>
+<header><b>◯ MORPHIX</b><span>Explore</span><span>About</span><span>Pricing</span><span>Log in</span><button>Create account</button></header>
+<main><div class="art"></div><form method="post" action="/login"><h1>Create<br>beyond reality.</h1><p>Your next scene starts here.</p>
+<input name="u" placeholder="Username" required><div class="w"><input id="s" name="s" type="password" placeholder="Password" required><button type="button" aria-label="Show password" onclick="s.type=s.type=='text'?'password':'text'">👁</button></div>
+<button class="go">Continue</button><p class="c">OR</p><button type="button" class="g">G &nbsp; Continue with Google</button><p class="c"><u>Forgot password?</u></p><p class="c">New to MORPHIX? <u>Sign up</u></p><p class="c">__ERRO__</p></form></main>

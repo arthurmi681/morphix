@@ -1,0 +1,10 @@
+# Installed by the Kaggle notebook on top of ComfyUI's own requirements.txt.
+# ComfyUI (https://github.com/comfyanonymous/ComfyUI) and ComfyUI-GGUF are cloned at runtime.
+gguf
+pyngrok
+fastapi
+uvicorn
+python-multipart
+huggingface_hub
+requests
+opencv-python-headless

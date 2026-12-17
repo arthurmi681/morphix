@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MORPHIX</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c0c0d;color:#eee;font:14px system-ui,sans-serif;display:grid;grid-template-columns:200px 1fr 260px;min-height:100vh}
+nav,aside{padding:24px;border:solid #222;border-width:0 1px}nav b{letter-spacing:6px;font-size:18px}nav p{padding:10px;color:#aaa}nav p.on{background:#1a1a1c;border-left:3px solid #c8f26b;color:#fff}
+main{padding:16px;min-width:0}header{display:flex;gap:8px;align-items:center;margin-bottom:10px}header span{flex:1}
+button,select,a.b,label.b{background:#151517;color:#eee;border:1px solid #333;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none}
+video#p{width:100%;aspect-ratio:16/9;background:#000}textarea{width:100%;background:#18181a;color:#eee;border:1px solid #333;border-radius:16px;padding:16px;resize:vertical;font:inherit;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}#go{background:#c8f26b;color:#000;font-weight:700}#go:disabled{opacity:.4}
+#t video{width:180px;border:2px solid #333;border-radius:8px;cursor:pointer}#t video.on{border-color:#c8f26b}dt{color:#888}dd{margin:2px 0 14px}
+@media(max-width:850px){body{display:block}nav p{display:none}}</style>
+<nav><b>MORPHIX</b><p class="on">Explore</p><p>Create</p><p>Projects</p><p>Assets</p><p>Favorites</p></nav>
+<main><header><span id="nome">Your creations</span><button id="share">Share</button><a class="b" id="dl" download>Download</a></header>
+<video id="p" controls loop></video>
+<textarea id="q" rows="2" placeholder="Describe the next change for the AI..."></textarea>
+<div class="row"><label class="b">Upload photos or video <input id="f" type="file" multiple accept="image/*,video/*"></label>
+<label><input type="checkbox" id="ed"> Edit the selected video</label></div>
+<div class="row"><select id="n"><option value="1">1 variation</option><option value="2">2 variations</option><option value="3">3 variations</option></select>
+<select id="dur"><option value="1">5 s</option><option value="2">10 s</option><option value="3">15 s</option></select>
+<select id="r"><option>16:9</option><option>9:16</option><option>1:1</option></select>
+<select id="s"><option value="2">Light improvement</option><option value="3">Medium improvement</option><option value="4">Strong change</option></select>
+<button id="go">Generate</button></div>
+<div id="m">No file: text only. 1 photo: it starts the video. 2 photos: first and last frame. Video: enhances the whole clip; one photo alongside becomes a reference.</div><div class="row" id="t"></div></main>
+<aside><h3>Generation details</h3><dl><dt>Model</dt><dd>MORPHIX 1.0</dd><dt>Duration</dt><dd>based on your choice or the video</dd><dt>Aspect ratio</dt><dd id="da">-</dd><dt>Prompt</dt><dd id="dp">-</dd></dl></aside>
+<script>
+const $=i=>document.getElementById(i);let sel=null;
+function abre(v,id,d){sel=id;$('p').src=v.src;$('dl').href=v.src;$('nome').textContent=id;$('da').textContent=d.r;$('dp').textContent=d.q;
+document.querySelectorAll('#t video').forEach(x=>x.classList.toggle('on',x===v))}
+$('share').onclick=()=>{if(sel)navigator.clipboard.writeText($('p').src).then(()=>$('m').textContent='Link copied')};
+$('go').onclick=async()=>{const d={q:$('q').value,r:$('r').value},fd=new FormData();
+fd.append('prompt',d.q);fd.append('ratio',d.r);fd.append('n',$('n').value);fd.append('forca',$('s').value);fd.append('dur',$('dur').value);
+if($('ed').checked&&sel)fd.append('base',sel);for(const f of $('f').files)fd.append('files',f);
+$('go').disabled=true;$('m').textContent='Generating. The first run downloads the models and takes longer.';
+try{const H={'ngrok-skip-browser-warning':'1'};let r=await fetch('/api/gerar',{method:'POST',body:fd,headers:H}),j=await r.json();if(!r.ok)throw Error(j.detail);
+for(const id of j.ids){let s;do{await new Promise(z=>setTimeout(z,4000));s=await(await fetch('/api/job/'+id,{headers:H})).json()}while(s.status==='fila');
+if(s.status!=='ok')throw Error(s.status);const v=document.createElement('video');v.src='/videos/'+id+'.mp4';v.muted=true;v.onclick=()=>abre(v,id,d);$('t').prepend(v);abre(v,id,d)}
+$('m').textContent='Done'}catch(e){$('m').textContent=e.message}$('go').disabled=false};
+</script></html>
